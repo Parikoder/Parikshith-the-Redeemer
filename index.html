@@ -116,13 +116,13 @@ footer a{color:var(--stock)}
 /* Circular Gallery (21st.dev @ravikatiyar162 style, rebuilt vanilla): rotating 3D ring */
 .gallery{margin-top:30px;perspective:1400px;overflow:hidden;padding:70px 0 10px;cursor:grab;touch-action:pan-y}
 .gallery:active{cursor:grabbing}
-.ring{position:relative;height:340px;transform-style:preserve-3d;will-change:transform}
-.gcard{position:absolute;left:50%;top:50%;width:250px;height:300px;margin:-150px 0 0 -125px;
+.ring{position:relative;height:430px;transform-style:preserve-3d;will-change:transform}
+.gcard{position:absolute;left:50%;top:50%;width:330px;height:400px;margin:-200px 0 0 -165px;
   border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);
   box-shadow:var(--shadow-box);text-decoration:none;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
-.gcard img{width:118px;height:118px;object-fit:cover;border-radius:26px;box-shadow:var(--shadow-logo)}
-.gcard b{font-size:26px;letter-spacing:-.02em}
+.gcard img{width:160px;height:160px;object-fit:cover;border-radius:26px;box-shadow:var(--shadow-logo)}
+.gcard b{font-size:32px;letter-spacing:-.02em}
 .gcard span{color:var(--shirt);font-weight:600;font-size:15px}
 .gdetail{max-width:640px;margin:26px auto 0;text-align:center;min-height:96px}
 .gdetail h3{font-size:30px;letter-spacing:-.02em}
@@ -204,7 +204,7 @@ document.documentElement.classList.add('js');
      desc:'Hides likely Doomsday spoilers on YouTube until you have watched the movie. No thumbnail ruins your premiere.'}
   ];
   var ring=document.getElementById('ring'),detail=document.getElementById('gdetail'),gal=document.getElementById('gallery');
-  var N=apps.length,R=340,angle=0,vel=.12,dragging=false,lastX=0,front=-1;
+  var N=apps.length,R=295,angle=0,vel=.12,dragging=false,lastX=0,front=-1;
   apps.forEach(function(app,i){
     var a=document.createElement('a');a.className='gcard';a.href=app.url;
     a.innerHTML='<img src="'+app.img+'" alt="'+app.name+' logo"><b>'+app.name+'</b><span>'+app.host+'</span>';
