@@ -119,7 +119,7 @@ footer a{color:var(--stock)}
 .ring{position:relative;height:340px;transform-style:preserve-3d;will-change:transform}
 .gcard{position:absolute;left:50%;top:50%;width:250px;height:300px;margin:-150px 0 0 -125px;
   border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);
-  box-shadow:var(--shadow-box);backface-visibility:hidden;text-decoration:none;
+  box-shadow:var(--shadow-box);text-decoration:none;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
 .gcard img{width:118px;height:118px;object-fit:cover;border-radius:26px;box-shadow:var(--shadow-logo)}
 .gcard b{font-size:26px;letter-spacing:-.02em}
@@ -214,6 +214,9 @@ document.documentElement.classList.add('js');
   });
   function render(){
     ring.style.transform='translateZ(-'+R+'px) rotateY('+angle+'deg)';
+    for(var i=0;i<N;i++){var a=((angle+i*360/N)%360+360)%360;
+      var depth=Math.cos(a*Math.PI/180);
+      ring.children[i].style.opacity=(.45+.55*Math.max(depth,0)).toFixed(2);}
     var f=((Math.round(-angle/(360/N))%N)+N)%N;
     if(f!==front){front=f;var app=apps[f];
       detail.innerHTML='<h3>'+app.name+'</h3><p>'+app.desc+'</p><a href="'+app.url+'">Visit '+app.host+'</a>';}
