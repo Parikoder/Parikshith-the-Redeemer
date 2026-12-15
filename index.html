@@ -112,6 +112,24 @@ footer a{color:var(--stock)}
   .painting::after,.hero h1 .red,.flip span{animation:none}
   .hero h1 .red{color:var(--accent);background:none}
 }
+
+/* Circular Gallery (21st.dev @ravikatiyar162 style, rebuilt vanilla): rotating 3D ring */
+.gallery{margin-top:30px;perspective:1400px;overflow:hidden;padding:70px 0 10px;cursor:grab;touch-action:pan-y}
+.gallery:active{cursor:grabbing}
+.ring{position:relative;height:340px;transform-style:preserve-3d;will-change:transform}
+.gcard{position:absolute;left:50%;top:50%;width:250px;height:300px;margin:-150px 0 0 -125px;
+  border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);
+  box-shadow:var(--shadow-box);backface-visibility:hidden;text-decoration:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.gcard img{width:118px;height:118px;object-fit:cover;border-radius:26px;box-shadow:var(--shadow-logo)}
+.gcard b{font-size:26px;letter-spacing:-.02em}
+.gcard span{color:var(--shirt);font-weight:600;font-size:15px}
+.gdetail{max-width:640px;margin:26px auto 0;text-align:center;min-height:96px}
+.gdetail h3{font-size:30px;letter-spacing:-.02em}
+.gdetail p{margin-top:10px;color:var(--ink-soft);font-size:17px;line-height:1.55}
+.gdetail a{display:inline-block;margin-top:14px;color:var(--shirt);font-weight:600;text-decoration:none}
+.ghint{text-align:center;color:var(--ink-soft);font-size:14px;margin-top:18px}
+@media (prefers-reduced-motion:reduce){.gallery{cursor:default}}
 @media (max-width:820px){
   .hero{grid-template-columns:minmax(0,1fr);padding-top:110px}
   .painting{max-width:440px}
@@ -154,43 +172,11 @@ footer a{color:var(--stock)}
     <h2 class="reveal">The websites.</h2>
     <p class="sub reveal">Tools against the feed, and one place to keep the memories. Each one live, each one mine.</p>
 
-    <div class="grid">
-      <article class="site reveal">
-        <img class="logo" src="public/focustb.jpg" alt="Focus Tube logo">
-        <div class="box tilt">
-          <h3>Focus Tube</h3>
-          <p>A Chrome extension that removes YouTube Shorts and nothing else. YouTube, without the Shorts.</p>
-          <a class="visit" href="https://focustb.vercel.app">focustb.vercel.app</a>
-        </div>
-      </article>
-
-      <article class="site reveal">
-        <img class="logo" src="public/ezad.jpg" alt="ezad logo: a samurai cutting an AD sign">
-        <div class="box tilt">
-          <h3>ezad</h3>
-          <p>A minimal ad blocker for Chrome. Blocks ad and tracker requests before they load, hides the leftover slots. Free, open source, no account.</p>
-          <a class="visit" href="https://ezad.vercel.app">ezad.vercel.app</a>
-        </div>
-      </article>
-
-      <article class="site reveal">
-        <img class="logo" src="public/96.jpg" alt="96 logo">
-        <div class="box tilt">
-          <h3>96</h3>
-          <p>Four years, one story: the memories we made along the way. A nostalgic home for Class XII and the last day of school.</p>
-          <a class="visit" href="https://96v.vercel.app">96v.vercel.app</a>
-        </div>
-      </article>
-
-      <article class="site reveal">
-        <img class="logo" src="public/doomsday.jpg" alt="Doomsday Shield logo">
-        <div class="box tilt">
-          <h3>Doomsday Shield</h3>
-          <p>Hides likely Doomsday spoilers on YouTube until you've watched the movie. No thumbnail ruins your premiere.</p>
-          <a class="visit" href="https://doomsdayshield.vercel.app">doomsdayshield.vercel.app</a>
-        </div>
-      </article>
+    <div class="gallery" id="gallery" aria-label="Circular gallery of websites">
+      <div class="ring" id="ring"></div>
     </div>
+    <div class="gdetail" id="gdetail"></div>
+    <p class="ghint">Drag to spin. Click the front card to visit.</p>
   </section>
 </main>
 
@@ -233,6 +219,40 @@ document.documentElement.classList.add('js');
   var flip=document.getElementById('flip'),words=['the feed.','the ads.','the Shorts.','the spoilers.'],wi=0;
   if(flip)setInterval(function(){wi=(wi+1)%words.length;
     flip.innerHTML='<span>'+words[wi]+'</span>';},2400);
+
+  // Circular Gallery: rotating 3D ring of the apps
+  var apps=[
+    {name:'Focus Tube',img:'public/focustb.jpg',url:'https://focustb.vercel.app',host:'focustb.vercel.app',
+     desc:'A Chrome extension that removes YouTube Shorts and nothing else. YouTube, without the Shorts.'},
+    {name:'ezad',img:'public/ezad.jpg',url:'https://ezad.vercel.app',host:'ezad.vercel.app',
+     desc:'A minimal ad blocker for Chrome. Blocks ad and tracker requests before they load, hides the leftover slots. Free, open source, no account.'},
+    {name:'96',img:'public/96.jpg',url:'https://96v.vercel.app',host:'96v.vercel.app',
+     desc:'Four years, one story: the memories we made along the way. A nostalgic home for Class XII and the last day of school.'},
+    {name:'Doomsday Shield',img:'public/doomsday.jpg',url:'https://doomsdayshield.vercel.app',host:'doomsdayshield.vercel.app',
+     desc:'Hides likely Doomsday spoilers on YouTube until you have watched the movie. No thumbnail ruins your premiere.'}
+  ];
+  var ring=document.getElementById('ring'),detail=document.getElementById('gdetail'),gal=document.getElementById('gallery');
+  var N=apps.length,R=340,angle=0,vel=.12,dragging=false,lastX=0,front=-1;
+  apps.forEach(function(app,i){
+    var a=document.createElement('a');a.className='gcard';a.href=app.url;
+    a.innerHTML='<img src="'+app.img+'" alt="'+app.name+' logo"><b>'+app.name+'</b><span>'+app.host+'</span>';
+    a.style.transform='rotateY('+(i*360/N)+'deg) translateZ('+R+'px)';
+    a.addEventListener('click',function(e){if(Math.abs(vel)>.6||dragging)e.preventDefault();});
+    ring.appendChild(a);
+  });
+  function render(){
+    ring.style.transform='translateZ(-'+R+'px) rotateY('+angle+'deg)';
+    var f=((Math.round(-angle/(360/N))%N)+N)%N;
+    if(f!==front){front=f;var app=apps[f];
+      detail.innerHTML='<h3>'+app.name+'</h3><p>'+app.desc+'</p><a href="'+app.url+'">Visit '+app.host+'</a>';}
+  }
+  function loop(){if(!dragging){angle+=vel;vel+=(.12-vel)*.02;}render();requestAnimationFrame(loop);}
+  gal.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;gal.setPointerCapture(e.pointerId);});
+  gal.addEventListener('pointermove',function(e){if(!dragging)return;
+    var dx=e.clientX-lastX;lastX=e.clientX;angle+=dx*.35;vel=dx*.35;render();});
+  ['pointerup','pointercancel'].forEach(function(ev){
+    gal.addEventListener(ev,function(){dragging=false;});});
+  render();requestAnimationFrame(loop);
   var bar=document.getElementById('progress'),track=document.getElementById('marquee-track'),
       painting=document.querySelector('.painting'),hero=document.querySelector('.hero'),ticking=false;
   function onScroll(){
