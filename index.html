@@ -84,6 +84,33 @@ footer a{color:var(--stock)}
 .marquee{overflow:hidden;white-space:nowrap;padding:26px 0 6px}
 .marquee .track{display:inline-block;font-size:clamp(30px,5vw,54px);font-weight:800;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px var(--ink);opacity:.35;will-change:transform}
 @media (prefers-reduced-motion:reduce){#progress{display:none}}
+
+/* 21st.dev-style animations, hand-written vanilla: spotlight card, border beam,
+   magnetic button, text shimmer, blur-fade, number ticker, flip words */
+.box{position:relative;overflow:hidden}
+.box::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(232,169,28,.22),transparent 65%);
+  transition:opacity .45s var(--ease)}
+.site:hover .box::before{opacity:1}
+.painting{border-radius:6px}
+.painting::after{content:"";position:absolute;inset:-2px;border-radius:8px;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--beam,0deg),transparent 0 78%,var(--halo) 88%,var(--accent) 94%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:beamspin 5s linear infinite}
+@property --beam{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes beamspin{to{--beam:360deg}}
+.hero h1 .red{background:linear-gradient(100deg,var(--accent) 35%,var(--halo) 50%,var(--accent) 65%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 3.2s ease-in-out infinite}
+@keyframes shimmer{0%{background-position:110% 0}55%,100%{background-position:-110% 0}}
+.flip{display:inline-block;min-width:9ch;color:var(--accent);font-weight:700}
+.flip span{display:inline-block;animation:flipin .55s var(--ease)}
+@keyframes flipin{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.ticker{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){
+  .painting::after,.hero h1 .red,.flip span{animation:none}
+  .hero h1 .red{color:var(--accent);background:none}
+}
 @media (max-width:820px){
   .hero{grid-template-columns:minmax(0,1fr);padding-top:110px}
   .painting{max-width:440px}
@@ -112,8 +139,8 @@ footer a{color:var(--stock)}
   <section class="hero">
     <div class="reveal in">
       <h1>Parikshith<br>the <span class="red">Redeemer</span></h1>
-      <p>Four websites, built one by one. Let's chat: I'm always online.</p>
-      <a class="cta" href="#sites">See the websites</a>
+      <p><span class="ticker" id="ticker">0</span> websites, built one by one, against <span class="flip" id="flip"><span>the feed.</span></span><br>Let's chat: I'm always online.</p>
+      <a class="cta magnetic" href="#sites">See the websites</a>
     </div>
     <figure class="painting reveal in">
       <img src="public/hero.jpg" alt="Painting of Parikshith at a retro computer, halo glowing: Let's chat, I'm always online">
@@ -180,6 +207,31 @@ document.documentElement.classList.add('js');
   document.querySelectorAll('.reveal:not(.in)').forEach(function(el,i){el.style.transitionDelay=(i%2)*.12+'s';io.observe(el);});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 
+
+  // spotlight cards (21st.dev magic-card style)
+  document.querySelectorAll('.box').forEach(function(box){
+    box.addEventListener('pointermove',function(e){
+      var r=box.getBoundingClientRect();
+      box.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      box.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+    });
+  });
+  // magnetic button
+  var mag=document.querySelector('.magnetic');
+  if(mag){mag.addEventListener('pointermove',function(e){
+      var r=mag.getBoundingClientRect();
+      mag.style.transform='translate('+((e.clientX-r.left-r.width/2)*.28)+'px,'+((e.clientY-r.top-r.height/2)*.38)+'px)';
+    });
+    mag.addEventListener('pointerleave',function(){mag.style.transform='';});}
+  // number ticker
+  var tick=document.getElementById('ticker');
+  if(tick){var t0=null;function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1400,1);
+    tick.textContent=Math.round(4*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);}
+  // flip words
+  var flip=document.getElementById('flip'),words=['the feed.','the ads.','the Shorts.','the spoilers.'],wi=0;
+  if(flip)setInterval(function(){wi=(wi+1)%words.length;
+    flip.innerHTML='<span>'+words[wi]+'</span>';},2400);
   var bar=document.getElementById('progress'),track=document.getElementById('marquee-track'),
       painting=document.querySelector('.painting'),hero=document.querySelector('.hero'),ticking=false;
   function onScroll(){
