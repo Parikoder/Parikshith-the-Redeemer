@@ -13,6 +13,7 @@
   --stock:#f3f1eb; --ink:#121211; --ink-soft:#4a4a45; --paper-black:#0c0d0c;
   --accent:#eb1926; --halo:#e8a91c; --shirt:#2f6fd6; --line:#d8d3c4;
   --card:#faf8f2; --nav:rgba(243,241,235,.72); --torn-soft:#b9b6aa;
+  --comment-bg:var(--comment-bg); --comment-line:var(--comment-line);
   --shade:var(--shade); --on-dark:#f7f3e8;
   --spot:var(--spot); --mask:#000;
   --shadow-lg:0 40px 80px rgba(18,18,17,.28); --shadow-logo:0 18px 36px rgba(18,18,17,.25);
@@ -160,7 +161,7 @@ footer a{color:var(--stock)}
 .cform button:hover{transform:translateY(-2px)}
 .cform button:active{transform:scale(.97)}
 .clist{margin-top:30px;display:grid;gap:14px}
-.comment{background:rgba(247,243,232,.07);border:1px solid rgba(247,243,232,.14);border-radius:18px;padding:16px 20px}
+.comment{background:var(--comment-bg);border:1px solid var(--comment-line);border-radius:18px;padding:16px 20px}
 .comment b{display:block;font-size:15px}
 .comment p{margin-top:6px;color:var(--torn-soft);line-height:1.5;overflow-wrap:break-word}
 .cempty{color:var(--torn-soft)}
