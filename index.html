@@ -144,6 +144,27 @@ footer a{color:var(--stock)}
 .gcard b{display:block;font-size:34px}
 .gcard span{color:var(--line);font-size:16px}
 .ghint{color:var(--ink-soft)}
+
+/* Comments, with the character beside the box */
+.comments{background:var(--paper-black);color:var(--on-dark);padding:20px 24px 90px}
+.comments .in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:44px;align-items:end}
+.comments .character{width:100%;height:auto;display:block}
+.comments h2{font-size:clamp(34px,5vw,54px);letter-spacing:-.03em;font-weight:800}
+.comments .note{color:var(--torn-soft);margin-top:10px;font-size:16px}
+.cform{margin-top:26px;display:grid;gap:12px}
+.cform input,.cform textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:16px;padding:14px 18px;width:100%}
+.cform textarea{min-height:96px;resize:vertical}
+.cform button{justify-self:start;background:var(--accent);color:var(--on-dark);border:none;cursor:pointer;
+  font:inherit;font-weight:700;font-size:16px;padding:13px 28px;border-radius:999px;transition:transform .35s var(--ease)}
+.cform button:hover{transform:translateY(-2px)}
+.cform button:active{transform:scale(.97)}
+.clist{margin-top:30px;display:grid;gap:14px}
+.comment{background:rgba(247,243,232,.07);border:1px solid rgba(247,243,232,.14);border-radius:18px;padding:16px 20px}
+.comment b{display:block;font-size:15px}
+.comment p{margin-top:6px;color:var(--torn-soft);line-height:1.5;overflow-wrap:break-word}
+.cempty{color:var(--torn-soft)}
+@media (max-width:820px){.comments .in{grid-template-columns:minmax(0,1fr)}.comments .character{max-width:280px;margin:0 auto}}
 @media (max-width:820px){
   .hero{grid-template-columns:minmax(0,1fr);padding-top:110px}
   .painting{max-width:440px}
@@ -198,6 +219,22 @@ footer a{color:var(--stock)}
   <h2 class="reveal"><a href="#sites">LET'S CHAT</a></h2>
   <p class="reveal">I'm always online. The redeemer accepts visitors at any of the four doors above.</p>
 </section>
+
+<section class="comments" id="comments">
+  <div class="in">
+    <img class="character reveal" src="public/character.png" alt="The character">
+    <div>
+      <h2 class="reveal">Comments</h2>
+      <p class="note">Leave a word for the redeemer. He reads every one, he is always online.</p>
+      <form class="cform" id="cform">
+        <input id="cname" maxlength="40" placeholder="Your name" autocomplete="name">
+        <textarea id="ctext" maxlength="500" placeholder="Your comment" required></textarea>
+        <button type="submit">Post comment</button>
+      </form>
+      <div class="clist" id="clist"></div>
+    </div>
+  </div>
+</section>
 <footer>Parikshith the Redeemer · built by <a href="https://github.com/Parikoder">Parikoder</a></footer>
 
 <script>
@@ -206,6 +243,28 @@ document.documentElement.classList.add('js');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
   document.querySelectorAll('.reveal:not(.in)').forEach(function(el,i){el.style.transitionDelay=(i%2)*.12+'s';io.observe(el);});
+
+  // Comments (saved in this browser)
+  var cform=document.getElementById('cform'),clist=document.getElementById('clist');
+  function loadComments(){try{return JSON.parse(localStorage.getItem('redeemer-comments')||'[]');}catch(e){return[];}}
+  function renderComments(){
+    var items=loadComments();
+    clist.innerHTML=items.length?'':'<p class="cempty">No comments yet. Be the first.</p>';
+    items.slice().reverse().forEach(function(c){
+      var d=document.createElement('div');d.className='comment';
+      var b=document.createElement('b');b.textContent=c.name||'Anonymous';
+      var p=document.createElement('p');p.textContent=c.text;
+      d.appendChild(b);d.appendChild(p);clist.appendChild(d);
+    });
+  }
+  if(cform){renderComments();
+    cform.addEventListener('submit',function(e){e.preventDefault();
+      var text=document.getElementById('ctext').value.trim();if(!text)return;
+      var items=loadComments();
+      items.push({name:document.getElementById('cname').value.trim(),text:text});
+      try{localStorage.setItem('redeemer-comments',JSON.stringify(items));}catch(err){}
+      document.getElementById('ctext').value='';renderComments();
+    });}
   // Circular Gallery: rotating 3D ring of the apps
   var apps=[
     {name:'Focus Tube',img:'public/focustb.jpg',url:'https://focustb.vercel.app',host:'focustb.vercel.app',
