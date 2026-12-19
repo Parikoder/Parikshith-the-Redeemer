@@ -1,6 +1,6 @@
 # Parikshith the Redeemer
 
-A showcase of Parikshith's websites — Focus Tube, ezad, 96, Doomsday Shield and Man on the Moon —
+A showcase of Parikshith's websites — Focus Tube, ezad, 96, Doomsday Shield, Man on the Moon and LORE MANAGER —
 built like apple.com, on one warm sheet of graph paper.
 
 Design: apple-design (blur chrome, springy press states, restraint),
@@ -21,3 +21,4 @@ Import this repo in Vercel and deploy — no settings to change.
 - 96 — https://96v.vercel.app
 - Doomsday Shield — https://doomsdayshield.vercel.app
 - Man on the Moon — https://onthemoon.vercel.app
+- LORE MANAGER — https://lorema.vercel.app

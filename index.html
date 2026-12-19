@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parikshith the Redeemer</title>
-<meta name="description" content="The websites of Parikshith: Focus Tube, ezad, 96, Doomsday Shield and Man on the Moon. Let's chat, I'm always online.">
+<meta name="description" content="The websites of Parikshith: Focus Tube, ezad, 96, Doomsday Shield, Man on the Moon and LORE MANAGER. Let's chat, I'm always online.">
 <link rel="icon" href="public/hero.jpg">
 <style>
 /* Hallmark · genre: editorial · tone: reverent-playful · signature: the painting, halo and all
@@ -86,7 +86,6 @@ footer a{color:var(--stock)}
 .js .sites h2.reveal.in,.js .torn h2.reveal.in{transform:none;letter-spacing:-.035em}
 .marquee{overflow:hidden;white-space:nowrap;padding:26px 0 6px}
 .marquee .track{display:inline-block;font-size:clamp(30px,5vw,54px);font-weight:800;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px var(--ink);opacity:.35;will-change:transform}
-@media (prefers-reduced-motion:reduce){#progress{display:none}}
 
 /* 21st.dev-style animations, hand-written vanilla: spotlight card, border beam,
    magnetic button, text shimmer, blur-fade, number ticker, flip words */
@@ -110,10 +109,6 @@ footer a{color:var(--stock)}
 .flip span{display:inline-block;animation:flipin .55s var(--ease)}
 @keyframes flipin{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .ticker{font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){
-  .painting::after,.hero h1 .red,.flip span{animation:none}
-  .hero h1 .red{color:var(--accent);background:none}
-}
 
 /* Circular Gallery (21st.dev @ravikatiyar162 style, rebuilt vanilla): rotating 3D ring */
 .gallery{margin-top:30px;perspective:1400px;overflow:hidden;padding:70px 0 10px;cursor:grab;touch-action:pan-y}
@@ -131,7 +126,6 @@ footer a{color:var(--stock)}
 .gdetail p{margin-top:10px;color:var(--ink-soft);font-size:17px;line-height:1.55}
 .gdetail a{display:inline-block;margin-top:14px;color:var(--shirt);font-weight:600;text-decoration:none}
 .ghint{text-align:center;color:var(--ink-soft);font-size:14px;margin-top:18px}
-@media (prefers-reduced-motion:reduce){.gallery{cursor:default}}
 
 /* Animal-Gallery style: dark band, full-bleed cards, name bottom-left */
 .gallery{background:var(--card);border-radius:32px;padding:80px 0 40px;margin-top:44px}
@@ -180,11 +174,7 @@ footer a{color:var(--stock)}
   .painting{max-width:440px}
   nav .links{display:none}
 }
-@media (prefers-reduced-motion:reduce){
-  .js .reveal{opacity:1;transform:none;transition:none}
-  *{animation:none!important}
-  .site .logo,.box,.hero .cta{transition:none}
-}
+/* Animations intentionally not gated behind prefers-reduced-motion: owner device has it on and asked for motion. */
 </style>
 </head>
 <body>
@@ -198,6 +188,7 @@ footer a{color:var(--stock)}
     <a href="https://96v.vercel.app">96</a>
     <a href="https://doomsdayshield.vercel.app">Doomsday Shield</a>
     <a href="https://onthemoon.vercel.app">Man on the Moon</a>
+    <a href="https://lorema.vercel.app">LORE MANAGER</a>
   </div>
 </div></nav>
 
@@ -205,7 +196,7 @@ footer a{color:var(--stock)}
   <section class="hero">
     <div class="reveal in">
       <h1>Parikshith<br>the <span class="red">Redeemer</span></h1>
-      <p><span class="ticker" id="ticker">5</span> websites, built one by one, against <span class="flip" id="flip"><span>the feed.</span></span><br>Let's chat: I'm always online.</p>
+      <p><span class="ticker" id="ticker">6</span> websites, built one by one, against <span class="flip" id="flip"><span>the feed.</span></span><br>Let's chat: I'm always online.</p>
       <a class="cta magnetic" href="#sites">See the websites</a>
     </div>
     <figure class="painting reveal in">
@@ -213,11 +204,11 @@ footer a{color:var(--stock)}
       <figcaption>the redeemer, at his desk</figcaption>
     </figure>
   </section>
-  <div class="marquee" aria-hidden="true"><div class="track" id="marquee-track">FOCUS TUBE · EZAD · 96 · DOOMSDAY SHIELD · MAN ON THE MOON · FOCUS TUBE · EZAD · 96 · DOOMSDAY SHIELD · MAN ON THE MOON ·&nbsp;</div></div>
+  <div class="marquee" aria-hidden="true"><div class="track" id="marquee-track">FOCUS TUBE · EZAD · 96 · DOOMSDAY SHIELD · MAN ON THE MOON · LORE MANAGER · FOCUS TUBE · EZAD · 96 · DOOMSDAY SHIELD · MAN ON THE MOON · LORE MANAGER ·&nbsp;</div></div>
 
   <section class="sites" id="sites">
     <h2 class="reveal">The websites.</h2>
-    <p class="sub reveal">Tools against the feed, one place to keep the memories, and a whole Moon to sweep. Each one live, each one mine.</p>
+    <p class="sub reveal">Tools against the feed, one place to keep the memories, a whole Moon to sweep, and a register for the school stories. Each one live, each one mine.</p>
 
     <div class="gallery" id="gallery" aria-label="Circular gallery of websites">
       <div class="ring" id="ring"></div>
@@ -240,13 +231,16 @@ footer a{color:var(--stock)}
       <article class="site reveal"><img class="logo" src="public/moon.jpg" alt="Man on the Moon logo: astronaut with a broom between two rabbits under a golden moon">
         <div class="box tilt"><h3>Man on the Moon</h3><p>A free 3D first-person moon-sweeping game. Start with a toothbrush, build an empire of brooms, vehicles and machines — solo or co-op with your crew.</p>
         <a class="visit" href="https://onthemoon.vercel.app">Play at onthemoon.vercel.app →</a></div></article>
+      <article class="site reveal"><img class="logo" src="public/lore.jpg" alt="LORE MANAGER crest: open book with an atom for the O, Srirangam, பள்ளிகளின் கதை">
+        <div class="box tilt"><h3>LORE MANAGER</h3><p>We all leave school one day. The stories shouldn't. A paper register of school lores: no login, sign your name or stay anonymous, and let witnesses upgrade every story in the comments.</p>
+        <a class="visit" href="https://lorema.vercel.app">Visit lorema.vercel.app →</a></div></article>
     </div>
   </section>
 </main>
 
 <section class="torn">
   <h2 class="reveal"><a href="#sites">LET'S CHAT</a></h2>
-  <p class="reveal">I'm always online. The redeemer accepts visitors at any of the five doors above.</p>
+  <p class="reveal">I'm always online. The redeemer accepts visitors at any of the six doors above.</p>
 </section>
 
 <section class="comments" id="comments">
@@ -264,7 +258,7 @@ footer a{color:var(--stock)}
     </div>
   </div>
 </section>
-<footer>Parikshith the Redeemer · <a href="https://focustb.vercel.app">Focus Tube</a> · <a href="https://ezad.vercel.app">ezad</a> · <a href="https://96v.vercel.app">96</a> · <a href="https://doomsdayshield.vercel.app">Doomsday Shield</a> · <a href="https://onthemoon.vercel.app">Man on the Moon</a> · built by <a href="https://github.com/Parikoder">Parikoder</a></footer>
+<footer>Parikshith the Redeemer · <a href="https://focustb.vercel.app">Focus Tube</a> · <a href="https://ezad.vercel.app">ezad</a> · <a href="https://96v.vercel.app">96</a> · <a href="https://doomsdayshield.vercel.app">Doomsday Shield</a> · <a href="https://onthemoon.vercel.app">Man on the Moon</a> · <a href="https://lorema.vercel.app">LORE MANAGER</a> · built by <a href="https://github.com/Parikoder">Parikoder</a></footer>
 
 <script>
 document.documentElement.classList.add('js');
@@ -330,10 +324,12 @@ document.documentElement.classList.add('js');
     {name:'Doomsday Shield',img:'public/doomsday.jpg',url:'https://doomsdayshield.vercel.app',host:'doomsdayshield.vercel.app',
      desc:'Hides likely Doomsday spoilers on YouTube until you have watched the movie. No thumbnail ruins your premiere.'},
     {name:'Man on the Moon',img:'public/moon.jpg',url:'https://onthemoon.vercel.app',host:'onthemoon.vercel.app',
-     desc:'A free 3D first-person moon-sweeping game. Start with a toothbrush, build an empire of brooms, vehicles and machines — solo or co-op with your crew.'}
+     desc:'A free 3D first-person moon-sweeping game. Start with a toothbrush, build an empire of brooms, vehicles and machines — solo or co-op with your crew.'},
+    {name:'LORE MANAGER',img:'public/lore.jpg',url:'https://lorema.vercel.app',host:'lorema.vercel.app',
+     desc:'We all leave school one day. The stories shouldn\'t. A paper register of school lores: no login, sign your name or stay anonymous, witnesses upgrade every story in the comments.'}
   ];
   var ring=document.getElementById('ring'),detail=document.getElementById('gdetail'),gal=document.getElementById('gallery');
-  var N=10,R=640,angle=0,vel=.12,dragging=false,lastX=0,front=-1;
+  var N=12,R=760,angle=0,vel=.12,dragging=false,lastX=0,front=-1;
   var slots=apps.concat(apps);
   slots.forEach(function(app,i){
     var a=document.createElement('a');a.className='gcard';a.href=app.url;
@@ -359,8 +355,7 @@ document.documentElement.classList.add('js');
     gal.addEventListener(ev,function(){dragging=false;});});
   gal.addEventListener('wheel',function(e){e.preventDefault();angle+=e.deltaY*.06;vel=e.deltaY*.06;render();},{passive:false});
   render();
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(loop);
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  requestAnimationFrame(loop);
 
 
   // spotlight cards (21st.dev magic-card style)
@@ -381,10 +376,10 @@ document.documentElement.classList.add('js');
   // number ticker
   var tick=document.getElementById('ticker');
   if(tick){var t0=null;function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1400,1);
-    tick.textContent=Math.round(5*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}
+    tick.textContent=Math.round(6*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}
     requestAnimationFrame(step);}
   // flip words
-  var flip=document.getElementById('flip'),words=['the feed.','the ads.','the Shorts.','the spoilers.','the dust.'],wi=0;
+  var flip=document.getElementById('flip'),words=['the feed.','the ads.','the Shorts.','the spoilers.','the dust.','the forgetting.'],wi=0;
   if(flip)setInterval(function(){wi=(wi+1)%words.length;
     flip.innerHTML='<span>'+words[wi]+'</span>';},2400);
 
